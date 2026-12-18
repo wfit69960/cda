@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Notre budget</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<style>
+:root{--title:#3a4163;--mute:#8a90a8;--ink:#2e3350;--sep:rgba(60,70,110,.2);
+--bb:#d6e2ff;--b:#3a5a94;--pb:#ffdce6;--p:#a8466a;--gb:#d5eee1;--g:#2f7a56;--yb:#ffeaa7;--y:#b08410;--soft:rgba(255,255,255,.7)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#fff;color:var(--ink);font:14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;position:relative;-webkit-text-size-adjust:100%}
+.dot{position:fixed;border-radius:50%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:680px;height:100dvh;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+header{position:relative;text-align:center;flex:none;margin-bottom:10px}
+h1{margin:0;font-size:28px;color:var(--title);letter-spacing:-.5px}
+.sub{margin:2px 0 0;font-size:11px;color:var(--mute)}
+#reset{position:absolute;right:0;top:0;font:10px inherit;font-family:inherit;color:var(--mute);background:none;border:0;padding:4px}
+input{font:inherit;color:inherit;background:transparent;border:0;border-radius:6px;padding:2px 3px;margin:0;min-width:0;width:100%;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+input:focus{outline:0;background:var(--soft);box-shadow:0 0 0 2px currentColor}
+#print{position:absolute;left:0;top:0;font:10px inherit;font-family:inherit;color:var(--mute);background:none;border:0;padding:4px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;position:relative}
+.panel{border-radius:24px;padding:12px 11px 11px;display:flex;flex-direction:column;min-height:0}
+.wa{background:var(--bb);color:var(--b)}.cl{background:var(--pb);color:var(--p)}
+.pill{flex:none;align-self:flex-start;background:#fff;border-radius:30px;padding:3px;margin-bottom:8px}
+.pill input{font-size:15px;font-weight:700;text-align:center;width:104px;padding:8px 6px;border-radius:30px}
+.bd{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bd::-webkit-scrollbar{display:none}
+.rv,.hd{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--sep);padding:6px 0 5px;font-size:13px;color:var(--ink)}
+.hd{border:0;margin-top:5px;padding:4px 0 3px;font-size:14px}
+.rv>span:first-child{flex:1}
+.rv input,.hd input{font-size:inherit}
+.rv .m{font-weight:700;color:inherit;width:70px;text-align:right}
+.hd .n{flex:1;font-weight:500}
+.hd .t{font-weight:700;white-space:nowrap;color:var(--ink)}
+.hd .m{font-weight:700;width:60px;text-align:right;color:var(--ink)}
+.add{flex:none;width:20px;height:20px;border:0;border-radius:50%;background:rgba(255,255,255,.65);color:inherit;font:600 14px/20px inherit;font-family:inherit;padding:0}
+ul{list-style:none;margin:0 0 2px;padding:0 0 3px;border-bottom:1px solid var(--sep)}
+li{display:flex;align-items:center;gap:2px;font-size:10.5px;color:#767d99}
+li:before{content:"•";font-size:8px;width:9px;flex:none;color:var(--mute)}
+li .l{flex:1;padding:3px 2px}
+li .m{width:54px;text-align:right;padding:3px 2px;flex:none}
+.x{width:18px;height:18px;border:0;border-radius:50%;background:rgba(255,255,255,.8);color:inherit;font-size:12px;line-height:18px;padding:0;flex:none;opacity:0}
+li:focus-within .x{opacity:1}
+.reste{flex:none;background:#fff;border-radius:22px;text-align:center;padding:10px 6px 8px;margin-top:8px}
+.reste small{display:block;font-size:9px;font-weight:700;letter-spacing:.6px;color:var(--mute)}
+.reste .num{font-size:34px;font-weight:700;margin:8px 0;color:inherit;letter-spacing:-.5px}
+.reste .num.neg{color:#c0392b}
+.reste input{text-align:center;color:var(--mute);font-size:10px}
+.bonus{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:var(--yb);color:var(--y);border:4px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3}
+.bonus small{font-size:8px;font-weight:700}
+.bonus .v{display:flex;align-items:center;font-size:12px;font-weight:700}
+.bonus .v input{width:38px;text-align:right;padding:1px;font-size:12px;font-weight:700}
+.bonus i{font-style:normal;font-size:7px}
+.duo{flex:none;background:var(--gb);color:var(--g);border-radius:24px;margin-top:6px;text-align:center;padding:10px 12px}
+.duo small{font-size:9px;font-weight:700;letter-spacing:.6px}
+.duo .num{font-size:24px;font-weight:700;margin:3px 0}
+.duo .s{font-size:11px}
+@media print{
+@page{size:A4;margin:8mm}
+html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:none;height:277mm;padding:0}
+#print,#reset,.add,.x{display:none!important}
+.bd{overflow:visible}
+input:focus{box-shadow:none;background:transparent}
+h1{font-size:34px}li{font-size:12px}.hd{font-size:16px}.rv{font-size:15px}.reste .num{font-size:44px}.bonus{width:84px;height:84px}.bonus .v{font-size:15px}.duo .num{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="dot" style="width:190px;height:190px;background:#e1ebfb;left:-80px;top:50px"></div>
+<div class="dot" style="width:190px;height:190px;background:#fde3e8;right:-50px;top:-80px"></div>
+<div class="dot" style="width:120px;height:120px;background:#d9f0e5;left:-30px;bottom:-30px"></div>
+<div class="dot" style="width:150px;height:150px;background:#ffefc4;right:-35px;bottom:-35px"></div>
+<main>
+<header><h1>Notre budget</h1><p class="sub">ce qu’il nous reste chaque mois</p><button id="print">Imprimer PDF</button><button id="reset">Réinitialiser</button></header>
+<div class="grid" id="grid"></div>
+<div class="duo"><small>A DEUX</small><div class="num" id="duo"></div><div class="s" id="duosub"></div></div>
+</main>
+<script>
+const DEF=()=>({bonus:170,people:[
+{name:"Waël",cls:"wa",income:2000,note:"logement inclus",sections:[
+{name:"Logement",items:[["Crédit appartement",911],["Agence Centrale",101.8],["EDF (estimé)",91.9],["Taxe foncière",84],["Box Bouygues",34.99],["Assurance appart (341 €/an)",28.43],["April - assurance prêt",22.74],["Protection juridique",10.58],["Marge (arrondi)",14.56]]},
+{name:"Perso",items:[["Prêt perso",85],["Assurance voiture",70],["Mobile",10],["CB",2]]}]},
+{name:"Clarisse",cls:"cl",income:1150,note:"sans loyer",sections:[
+{single:1,name:"Courses + carburant",items:[["",350]]},
+{name:"Perso",items:[["Téléphone",11.99],["CB",5],["Mutuelle",32]]}]}]});
+let S=DEF();
+try{const r=localStorage.getItem("budget-couple-v3");if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem("budget-couple-v3",JSON.stringify(S))}catch(e){}};
+const num=v=>{const n=parseFloat(String(v).replace(",",".").replace(/[\s\u00a0€]/g,""));return isNaN(n)?0:n};
+const r2=n=>Math.round(n*100)/100;
+const eur=n=>{const r=r2(n);return r.toLocaleString("fr-FR",{minimumFractionDigits:Number.isInteger(r)?0:2,maximumFractionDigits:2})+" €"};
+const eurS=n=>{const r=r2(n);return r.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"};
+const raw=n=>{const r=r2(n);return Number.isInteger(r)?String(r):String(r).replace(".",",")};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const sec=s=>s.items.reduce((t,i)=>t+i[1],0);
+const rest=p=>p.income-p.sections.reduce((t,s)=>t+sec(s),0);
+const $=id=>document.getElementById(id);
+const ref=d=>d.k==="inc"?S.people[d.p].income:d.k==="bonus"?S.bonus:S.people[d.p].sections[d.s].items[d.i][1];
+function totals(){
+ const r=S.people.map(rest);
+ S.people.forEach((p,i)=>{const e=$("rest"+i);e.textContent=eur(r[i]);e.classList.toggle("neg",r[i]<0);
+  p.sections.forEach((s,j)=>{const h=$("st"+i+"-"+j);if(h)h.textContent="- "+eur(sec(s))})});
+ $("duo").textContent=eur(r[0]+r[1])+" par mois";
+ $("duosub").textContent=eur(r[0])+" "+S.people[0].name+"  +  "+eur(r[1])+" "+S.people[1].name;
+}
+const M=(d,v,f)=>`<input class="m" inputmode="decimal" data-m="1" ${d} value="${f(v)}" aria-label="Montant">`;
+function render(){
+ const P=S.people.map((p,i)=>`<section class="panel ${p.cls}">
+ <div class="pill"><input data-k="name" data-p="${i}" value="${esc(p.name)}" aria-label="Prénom"></div>
+ <div class="bd">
+ <div class="rv"><span>Revenu</span>${M(`data-k="inc" data-p="${i}"`,p.income,eur)}</div>
+ ${p.sections.map((s,j)=>s.single?
+ `<div class="hd" style="border-bottom:1px solid var(--sep);margin:0;padding:6px 0 5px"><input class="n" data-k="sname" data-p="${i}" data-s="${j}" value="${esc(s.name)}"><span class="t">-</span>${M(`data-k="amt" data-p="${i}" data-s="${j}" data-i="0"`,s.items[0][1],eur)}</div>`
+ :`<div class="hd"><input class="n" data-k="sname" data-p="${i}" data-s="${j}" value="${esc(s.name)}"><span class="t" id="st${i}-${j}"></span><button class="add" data-add="${i},${j}" aria-label="Ajouter une ligne">+</button></div>
+ <ul>${s.items.map((it,k)=>`<li><input class="l" data-k="lbl" data-p="${i}" data-s="${j}" data-i="${k}" value="${esc(it[0])}" aria-label="Libellé">${M(`data-k="amt" data-p="${i}" data-s="${j}" data-i="${k}"`,it[1],eurS)}<button class="x" data-del="${i},${j},${k}" aria-label="Supprimer la ligne">×</button></li>`).join("")}</ul>`).join("")}
+ </div>
+ <div class="reste"><small>IL RESTE</small><div class="num" id="rest${i}"></div><input data-k="note" data-p="${i}" value="${esc(p.note)}" aria-label="Précision"></div>
+ </section>`);
+ const bonus=`<div class="bonus"><small>BONUS</small><div class="v">+<input class="m" inputmode="decimal" data-m="1" data-k="bonus" value="${eur(S.bonus)}" aria-label="Bonus"></div><i>tickets resto</i></div>`;
+ $("grid").innerHTML=P[0]+P[1]+bonus;
+ totals();
+}
+function fmtFor(el){const d=el.dataset;return d.k==="amt"&&el.closest("li")?eurS:eur}
+document.addEventListener("focusin",e=>{const t=e.target;if(t.dataset.m){t.value=raw(ref(t.dataset));setTimeout(()=>t.select(),0)}});
+document.addEventListener("focusout",e=>{const t=e.target;if(t.dataset.m)t.value=fmtFor(t)(ref(t.dataset))});
+document.addEventListener("input",e=>{
+ const t=e.target,d=t.dataset;if(!d.k)return;
+ if(d.m){const v=num(t.value);
+  if(d.k==="bonus")S.bonus=v;else if(d.k==="inc")S.people[d.p].income=v;else S.people[d.p].sections[d.s].items[d.i][1]=v}
+ else{const p=S.people[d.p];
+  if(d.k==="name")p.name=t.value;
+  else if(d.k==="note")p.note=t.value;
+  else if(d.k==="sname")p.sections[d.s].name=t.value;
+  else p.sections[d.s].items[d.i][0]=t.value}
+ save();totals();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.target.blur()});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.del){const[p,s,k]=b.dataset.del.split(",");S.people[p].sections[s].items.splice(k,1);save();render()}
+ else if(b.dataset.add){const[p,s]=b.dataset.add.split(",");S.people[p].sections[s].items.push(["Nouvelle ligne",0]);save();render();
+  const ls=document.querySelectorAll(".panel")[p].querySelectorAll("ul")[0&&0||[...S.people[p].sections.slice(0,s)].filter(x=>!x.single).length];
+  const l=ls&&ls.querySelectorAll(".l");if(l&&l.length){const x=l[l.length-1];x.focus();x.select()}}
+ else if(b.id==="print"){window.print()}
+ else if(b.id==="reset"){if(b.dataset.sure){S=DEF();save();render();b.textContent="Réinitialiser";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="Confirmer ?"}}
+});
+render();
+</script>
+</body>
+</html>
